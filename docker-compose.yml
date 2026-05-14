@@ -1,0 +1,29 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    depends_on:
+      - redis
+    volumes:
+      - ./data:/app/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: tgqunguan
+      POSTGRES_USER: tgqunguan
+      POSTGRES_PASSWORD: tgqunguan
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
